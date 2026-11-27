@@ -5,7 +5,7 @@ import { Playfair_Display, Inter } from 'next/font/google';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Move, Palette, Plug, Zap } from 'lucide-react';
 import {  PhoneCall, PenTool, Factory, Truck } from "lucide-react";
-import { Home, Star, ChevronLeft, ChevronRight, Target, Eye, Plus, HardHat, Trophy, Minus, Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin, X } from 'lucide-react';
+import { Home, Star, ChevronLeft, ChevronRight, Target, Eye, Plus, HardHat, Trophy, Minus, Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin, X, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from "next/navigation";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
@@ -269,6 +269,27 @@ const processSteps = [
 
   return (
     <main className="w-full bg-white text-black overflow-x-clip">
+      <section
+        aria-label="Important project scope notice"
+        role="note"
+        className="border-y border-[#d7a661]/50 bg-[#111110] px-4 py-3.5 text-white"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 text-center">
+          <AlertTriangle
+            aria-hidden="true"
+            className="h-5 w-5 shrink-0 text-[#d7a661]"
+            strokeWidth={2}
+          />
+          <p className={`${inter.className} text-xs leading-relaxed md:text-sm`}>
+            <strong className="font-semibold uppercase tracking-wide text-[#d7a661]">
+              Important:
+            </strong>{' '}
+            We do not undertake rooftop projects. We specialize in ground-level prefab
+            homes, offices, and modular structures.
+          </p>
+        </div>
+      </section>
+
       <button
   type="button"
   onClick={openQuoteModal}
@@ -598,27 +619,6 @@ const processSteps = [
                 </motion.div>
 
 
-      </div>
-    </section>
-
-    <section
-      aria-label="Project scope notice"
-      className="border-y border-[#d7a661]/30 bg-[#111110] py-4 text-white"
-    >
-      <div className="marquee flex min-w-max items-center">
-        <p
-          className={`${inter.className} px-8 text-xs font-medium uppercase tracking-[0.2em] text-white/85 md:text-sm`}
-        >
-          We do not undertake rooftop projects. Our expertise is focused on
-          ground-level prefab homes, offices, and modular structures.
-        </p>
-        <p
-          aria-hidden="true"
-          className={`${inter.className} px-8 text-xs font-medium uppercase tracking-[0.2em] text-white/85 md:text-sm`}
-        >
-          We do not undertake rooftop projects. Our expertise is focused on
-          ground-level prefab homes, offices, and modular structures.
-        </p>
       </div>
     </section>
 
