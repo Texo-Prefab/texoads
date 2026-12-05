@@ -14,7 +14,6 @@ import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.share
 import { OfficeQuoteForm, FreeCallForm, type QuoteFormData } from '@/components/QuoteForm';
 import Process from '@/components/Process';
 import OfficeEstimator from '@/components/OfficeEstimator';
-import HeroVideoBackground from '@/components/HeroVideoBackground';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
   const [count, setCount] = useState(0);
@@ -391,8 +390,6 @@ const processSteps = [
         priority
         className="object-cover"
       />
-
-      <HeroVideoBackground videoId="GPNkwPsOYCs" contentAspect={2.4} />
 
       <div className="absolute inset-0 bg-black/65" />
 
