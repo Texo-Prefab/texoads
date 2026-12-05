@@ -14,6 +14,7 @@ import OurPortfolio from '@/components/OurPortfolio';
 import { FarmhouseQuoteForm, FreeCallForm, type QuoteFormData } from '@/components/QuoteForm';
 import FarmhouseEstimator from '@/components/FarmhouseEstimator';
 import Process from '@/components/Process';
+import HeroVideoBackground from '@/components/HeroVideoBackground';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
   const [count, setCount] = useState(0);
@@ -291,12 +292,12 @@ const processSteps = [
       </section>
 
       <button
-  type="button"
-  onClick={openQuoteModal}
-  className="fixed inset-x-0 bottom-0 z-40 flex w-full items-center justify-center rounded-none bg-[#886c46] px-5 py-3.5 text-md font-semibold text-white shadow-xl transition hover:bg-[#d7a661] focus:outline-none focus:ring-2 focus:ring-[#886c46] focus:ring-offset-2 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-3/4 sm:w-auto sm:-translate-y-1/2  sm:rounded-l-none sm:[writing-mode:vertical-rl] sm:px-2 sm:rounded-2xl sm:py-2"
->
-  Get a Quote
-</button>
+        type="button"
+        onClick={openQuoteModal}
+        className="fixed inset-x-0 bottom-0 z-40 flex w-full items-center justify-center rounded-none bg-[#886c46] px-5 py-3.5 text-md font-semibold text-white shadow-xl transition hover:bg-[#d7a661] focus:outline-none focus:ring-2 focus:ring-[#886c46] focus:ring-offset-2 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-3/4 sm:w-auto sm:-translate-y-1/2  sm:rounded-l-none sm:[writing-mode:vertical-rl] sm:px-2 sm:rounded-2xl sm:py-2"
+      >
+        Get a Quote
+      </button>
 
       <AnimatePresence>
         {isQuoteModalOpen && (
@@ -397,6 +398,8 @@ const processSteps = [
         priority
         className="object-cover"
       />
+
+      <HeroVideoBackground videoId="GPNkwPsOYCs" contentAspect={2.4} />
 
       <div className="absolute inset-0 bg-black/45" />
 
