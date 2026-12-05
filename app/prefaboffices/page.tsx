@@ -14,6 +14,7 @@ import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.share
 import { OfficeQuoteForm, FreeCallForm, type QuoteFormData } from '@/components/QuoteForm';
 import Process from '@/components/Process';
 import OfficeEstimator from '@/components/OfficeEstimator';
+import HeroVideoBackground from '@/components/HeroVideoBackground';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
   const [count, setCount] = useState(0);
@@ -391,6 +392,8 @@ const processSteps = [
         className="object-cover"
       />
 
+      <HeroVideoBackground videoId="GPNkwPsOYCs" contentAspect={2.4} />
+
       <div className="absolute inset-0 bg-black/65" />
 
       <motion.div
@@ -431,7 +434,7 @@ const processSteps = [
                 transition={{ duration: 2, repeat: Infinity }}
                 className="w-2 h-2 bg-[#d7a661] rounded-full"
               />
-              <span className={`${inter.className} text-white text-sm font-medium`}>Texo Signature builds</span>
+              <span className={`${inter.className} text-white text-sm font-medium`}>Container Houses</span>
             </div>
           </motion.div>
 
@@ -449,7 +452,7 @@ const processSteps = [
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
             >
-              Workspaces
+              Container Homes
             </motion.span>
             <br />
             <motion.span
@@ -458,7 +461,7 @@ const processSteps = [
               transition={{ duration: 1, delay: 0.5 }}
               className="bg-linear-to-r from-[#d7a661] via-white to-[#d7a661] bg-clip-text text-transparent"
             >
-               Without the Wait.
+               Built in a Factory.
             </motion.span>
             <br />
             {/* <motion.span
@@ -478,7 +481,7 @@ const processSteps = [
             className="space-y-4"
           >
             <p className={`${inter.className} text-white/80 text-lg max-w-xl leading-relaxed`}>
-              Modern prefab offices, designed for your business and installed in weeks. 
+              Strong, relocatable container houses, fabricated in our factory and installed on your land in weeks.
             </p>
 
             <motion.div

@@ -441,7 +441,7 @@ const processSteps = [
                 transition={{ duration: 2, repeat: Infinity }}
                 className="w-2 h-2 bg-[#d7a661] rounded-full"
               />
-              <span className={`${inter.className} text-white text-sm font-medium`}>Texo Signature builds</span>
+              <span className={`${inter.className} text-white text-sm font-medium`}>Prefab Farmhouses</span>
             </div>
           </motion.div>
 
@@ -458,8 +458,7 @@ const processSteps = [
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
-            >
-              Your Dream Home
+            >Farmhouses
             </motion.span>
             <br />
             <motion.span
@@ -468,7 +467,7 @@ const processSteps = [
               transition={{ duration: 1, delay: 0.5 }}
               className="bg-linear-to-r from-[#d7a661] via-white to-[#d7a661] bg-clip-text text-transparent"
             >
-              Built in Weeks
+              Ready in Weeks.
             </motion.span>
             <br />
             
@@ -481,7 +480,7 @@ const processSteps = [
             className="space-y-4"
           >
             <p className={`${inter.className} text-white/80 text-lg max-w-xl leading-relaxed`}>
-              Thoughtfully designed. Precision-built. Delivered in weeks.
+              Stylish prefab farmhouses, designed for your land and installed in weeks, not months.
             </p>
 
           </motion.div>
