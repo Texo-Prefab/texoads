@@ -720,7 +720,7 @@ const processSteps = [
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-4 mb-22 px-8"
+        className="px-8 space-y-4 mb-22"
       >
         <h2 className={`${playfair.className} text-4xl md:text-6xl font-semibold bg-linear-to-r from-black via-[#886c46] to-black bg-clip-text text-transparent text-center`}>
           Why Choose Texo Prefab
