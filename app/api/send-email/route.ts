@@ -2,7 +2,12 @@ import nodemailer from 'nodemailer';
 import { google } from 'googleapis';
 import { NextRequest, NextResponse } from 'next/server';
 
-const leadSheetNames = new Set(['Farmhouses', 'Prefab Offices', 'Free Calls']);
+const leadSheetNames = new Set([
+  'Farmhouses',
+  'Prefab Offices',
+  'ContainerHomes',
+  'Free Calls',
+]);
 const budgetRanges = new Set([
   '₹5 - 10 Lakhs',
   '₹10 - 15 Lakhs',
@@ -47,17 +52,28 @@ export async function POST(request: NextRequest) {
     const smtpEmail = process.env.SMTP_EMAIL;
     const smtpPassword = process.env.SMTP_PASSWORD;
     const recipientEmail = process.env.RECIPIENT_EMAIL;
+    const googleClientEmail = process.env.GOOGLE_CLIENT_EMAIL;
+    const googlePrivateKey = process.env.GOOGLE_PRIVATE_KEY;
+    const googleSheetId = process.env.GOOGLE_SHEET_ID;
     const isEmailConfigured =
       Boolean(smtpEmail && smtpPassword && recipientEmail);
+    const isSheetsConfigured = Boolean(
+      googleClientEmail && googlePrivateKey && googleSheetId
+    );
 
-    if (!isEmailConfigured && !isFreeCall) {
-      console.error('Missing email configuration:', {
+    if (!isEmailConfigured && (!isFreeCall || !isSheetsConfigured)) {
+      console.error(isFreeCall ? 'No lead destination is configured:' : 'Missing email configuration:', {
         hasEmail: !!smtpEmail,
         hasPassword: !!smtpPassword,
         hasRecipient: !!recipientEmail,
+        hasSheets: isSheetsConfigured,
       });
       return NextResponse.json(
-        { error: 'Email service not configured. Please check environment variables.' },
+        {
+          error: isFreeCall
+            ? 'No lead destination is configured. Please check environment variables.'
+            : 'Email service not configured. Please check environment variables.',
+        },
         { status: 500 }
       );
     }
@@ -91,10 +107,10 @@ export async function POST(request: NextRequest) {
       });
     }
     // Append to Google Sheets if credentials are present. Failures here do not block email sending.
-    if (process.env.GOOGLE_CLIENT_EMAIL && process.env.GOOGLE_PRIVATE_KEY && process.env.GOOGLE_SHEET_ID) {
+    if (googleClientEmail && googlePrivateKey && googleSheetId) {
       const auth = new google.auth.JWT({
-        email: process.env.GOOGLE_CLIENT_EMAIL,
-        key: (process.env.GOOGLE_PRIVATE_KEY || '').replace(/\\n/g, '\n'),
+        email: googleClientEmail,
+        key: googlePrivateKey.replace(/\\n/g, '\n'),
         scopes: ['https://www.googleapis.com/auth/spreadsheets'],
       });
 
@@ -102,7 +118,7 @@ export async function POST(request: NextRequest) {
 
       try {
         const spreadsheet = await sheets.spreadsheets.get({
-          spreadsheetId: process.env.GOOGLE_SHEET_ID,
+          spreadsheetId: googleSheetId,
           fields: 'sheets.properties.title',
         });
         const existingSheetNames = new Set(
@@ -116,7 +132,7 @@ export async function POST(request: NextRequest) {
         );
         if (missingSheetNames.length > 0) {
           await sheets.spreadsheets.batchUpdate({
-            spreadsheetId: process.env.GOOGLE_SHEET_ID,
+            spreadsheetId: googleSheetId,
             requestBody: {
               requests: missingSheetNames.map((title) => ({
                 addSheet: { properties: { title } },
@@ -127,7 +143,7 @@ export async function POST(request: NextRequest) {
 
         if (isFreeCall) {
           await sheets.spreadsheets.values.update({
-            spreadsheetId: process.env.GOOGLE_SHEET_ID,
+            spreadsheetId: googleSheetId,
             range: 'Free Calls!A1:E1',
             valueInputOption: 'USER_ENTERED',
             requestBody: {
@@ -135,7 +151,7 @@ export async function POST(request: NextRequest) {
             },
           });
           await sheets.spreadsheets.values.append({
-            spreadsheetId: process.env.GOOGLE_SHEET_ID,
+            spreadsheetId: googleSheetId,
             range: 'Free Calls!A:E',
             valueInputOption: 'USER_ENTERED',
             requestBody: {
@@ -152,27 +168,58 @@ export async function POST(request: NextRequest) {
           });
         } else {
 
-        await sheets.spreadsheets.values.append({
-          spreadsheetId: process.env.GOOGLE_SHEET_ID,
-          range: `${source}!A:G`,
-          valueInputOption: 'USER_ENTERED',
-          requestBody: {
-            values: [
-              [
-                source,
-                new Date().toLocaleString(),
-                name,
-                email || 'Not specified',
-                phone,
-                plotLocation,
-                budgetRange || 'Not specified',
-              ],
-            ],
-          },
-        });
-        }
+        // await sheets.spreadsheets.values.append({
+        //   spreadsheetId: googleSheetId,
+        //   range: `${source}!A:G`,
+        //   valueInputOption: 'USER_ENTERED',
+        //   requestBody: {
+        //     values: [
+        //       [
+        //         source,
+        //         new Date().toLocaleString(),
+        //         name,
+        //         email || 'Not specified',
+        //         phone,
+        //         plotLocation,
+        //         budgetRange || 'Not specified',
+        //       ],
+        //     ],
+        //   },
+        // });
+      const existing = await sheets.spreadsheets.values.get({
+  spreadsheetId: googleSheetId,
+  range: `${source}!A:A`,
+});
+
+const nextRow = Math.max(
+  2,
+  (existing.data.values?.length ?? 0) + 1
+);
+
+await sheets.spreadsheets.values.update({
+  spreadsheetId: googleSheetId,
+  range: `${source}!A${nextRow}:H${nextRow}`,
+  valueInputOption: 'USER_ENTERED',
+  requestBody: {
+    values: [[
+      source,                                    // A: Source
+      new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+      }),                                     
+      name,                                      // D: Name
+      email || 'Not specified',                  // E: Email
+      phone,                                     // F: Phone
+      plotLocation,                              // G: Location
+      budgetRange || 'Not specified',            // H: Budget
+    ]],
+  },
+});  
+      }
       } catch (sheetErr) {
         console.error('Failed to append to Google Sheets:', sheetErr);
+        if (!isEmailConfigured) {
+          throw sheetErr;
+        }
       }
     } else {
       console.warn('Skipping Google Sheets append; GOOGLE_CLIENT_EMAIL/GOOGLE_PRIVATE_KEY/GOOGLE_SHEET_ID missing');
@@ -185,7 +232,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Email sending error:', error);
     return NextResponse.json(
-      { error: 'Failed to send email', details: error instanceof Error ? error.message : 'Unknown error' },
+      { error: 'Failed to submit lead', details: error instanceof Error ? error.message : 'Unknown error' },
       { status: 500 }
     );
   }

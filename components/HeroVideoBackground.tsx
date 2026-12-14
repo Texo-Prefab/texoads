@@ -100,6 +100,8 @@ export default function HeroVideoBackground({ videoId, contentAspect = 16 / 9 }:
     if (!container) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const START_AT_SECONDS = 16;
+
     let player: YTPlayer | null = null;
     let cancelled = false;
     let loopTimer: number | undefined;
@@ -107,7 +109,7 @@ export default function HeroVideoBackground({ videoId, contentAspect = 16 / 9 }:
 
     const restart = () => {
       if (!player) return;
-      player.seekTo(0, true);
+      player.seekTo(START_AT_SECONDS, true);
       player.playVideo();
     };
 
@@ -147,6 +149,7 @@ export default function HeroVideoBackground({ videoId, contentAspect = 16 / 9 }:
           events: {
             onReady: ({ target }) => {
               target.mute();
+              target.seekTo(START_AT_SECONDS, true);
               target.playVideo();
             },
             onStateChange: ({ data, target }) => {

@@ -392,7 +392,7 @@ const processSteps = [
       <section className="relative min-h-screen w-full overflow-hidden">
 
       <Image
-        src="/hero.jpg"
+        src="/products/potfolio-1.jpg"
         alt="Luxury Farm Houses"
         fill
         priority

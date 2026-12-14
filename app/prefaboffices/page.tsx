@@ -449,7 +449,7 @@ const processSteps = [
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, delay: 0.3 }}
             >
-              Container Homes
+              Site Offices &
             </motion.span>
             <br />
             <motion.span
@@ -458,7 +458,7 @@ const processSteps = [
               transition={{ duration: 1, delay: 0.5 }}
               className="bg-linear-to-r from-[#d7a661] via-white to-[#d7a661] bg-clip-text text-transparent"
             >
-               Built in a Factory.
+               Container Offices
             </motion.span>
             <br />
             {/* <motion.span
@@ -478,7 +478,7 @@ const processSteps = [
             className="space-y-4"
           >
             <p className={`${inter.className} text-white/80 text-lg max-w-xl leading-relaxed`}>
-              Strong, relocatable container houses, fabricated in our factory and installed on your land in weeks.
+              Prefab site offices and factory-built container offices, installed at your project location in weeks, not months.
             </p>
 
             <motion.div
