@@ -912,7 +912,7 @@ const processSteps = [
         className="relative h-96 md:h-130 rounded-3xl overflow-hidden shadow-2xl shadow-black/20 group"
       >
         <Image
-          src="/products/about.jpg"
+          src="/products/about-1.png"
           alt="Texo Prefab construction"
           fill
           className="object-cover group-hover:scale-105 transition duration-700"

@@ -1,13 +1,14 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import type { Metadata } from "next";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = {
-  title: "Prefab Solutions | Modern Farmhouses & Offices",
+export const metadata: Metadata = {
+  title: "Texo Prefab | Prefab Homes, Farmhouses & Modular Offices",
   description:
-    "Prefab Solutions specializes in modern prefab farmhouses and office spaces.",
+    "Explore custom prefab homes, farmhouses, container homes, and modular office solutions from Texo Prefab.",
 };
 
 export default function RootLayout({
