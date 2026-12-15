@@ -44,8 +44,8 @@ const PORTFOLIO = [
   },
   {
     image: "/products/container-port-5.png",
-    area: "xxxxx",
-    state: "xxxxx",
+    area: "Shamshabad (Illustrative)",
+    state: "Telangana",
     type: "Prefab Home",
     size: "2,000 sq.ft",
     days: "32 days",
