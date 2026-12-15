@@ -11,11 +11,11 @@ export const FARMHOUSE_ESTIMATOR: EstimatorConfig = {
   areaStep: 50,
   products: [
     {
-      id: 'barn-house',
-      name: 'Resort Collection',
-      description: 'High-ceiling homes inspired by traditional barn designs.',
-      ratePerSqFt: 5000,
-      defaultArea: 1200,
+      id: 'container-homes',
+      name: 'Container Homes',
+      description: 'Habitable spaces created from shipping containers.',
+      ratePerSqFt: 1500,
+      defaultArea: 320,
     },
     {
       id: 'prefab-homes',
@@ -25,18 +25,18 @@ export const FARMHOUSE_ESTIMATOR: EstimatorConfig = {
       defaultArea: 1000,
     },
     {
-      id: 'container-homes',
-      name: 'Container Homes',
-      description: 'Habitable spaces created from shipping containers.',
-      ratePerSqFt: 1500,
-      defaultArea: 320,
-    },
-    {
       id: 'farmhouse',
       name: 'Farmhouse',
       description: 'Standalone homes built for farmland and open plots.',
       ratePerSqFt: 2500,
       defaultArea: 1500,
+    },
+    {
+      id: 'barn-house',
+      name: 'Resort Collection',
+      description: 'High-ceiling homes inspired by traditional barn designs.',
+      ratePerSqFt: 5000,
+      defaultArea: 1200,
     },
   ],
 };

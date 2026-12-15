@@ -15,6 +15,8 @@ import { FarmhouseQuoteForm, FreeCallForm, type QuoteFormData } from '@/componen
 import FarmhouseEstimator from '@/components/FarmhouseEstimator';
 import Process from '@/components/Process';
 import HeroVideoBackground from '@/components/HeroVideoBackground';
+import ContainerProducts from '@/components/ContainerProducts';
+import ContainerPortfolio from '@/components/ContainerPortfolio';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
   const [count, setCount] = useState(0);
@@ -391,7 +393,7 @@ const processSteps = [
       <section className="relative min-h-screen w-full overflow-hidden">
 
       <Image
-        src="/products/Container-homes.jpg"
+        src="/products/Container-hero.png"
         alt="Luxury Farm Houses"
         fill
         priority
@@ -623,7 +625,7 @@ const processSteps = [
       </div>
     </section>
 
-    <SolutionsSection onQuoteClick={openQuoteModal} />
+    <ContainerProducts onQuoteClick={openQuoteModal} />
 
     <FarmhouseEstimator
       onScheduleCall={openFreeCallModal}
@@ -714,7 +716,7 @@ const processSteps = [
 {/* <ExtendedProducts /> */}
 
 
-    <OurPortfolio />
+    <ContainerPortfolio />
 
 
       

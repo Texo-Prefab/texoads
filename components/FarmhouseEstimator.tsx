@@ -22,7 +22,7 @@ export default function FarmhouseEstimator({ onScheduleCall }: FarmhouseEstimato
   const configuration = `${product.name} | ${area === null ? 'Area not selected' : `${area.toLocaleString('en-IN')} sq. ft.`} | ${estimator.fitoutLevel === 'premium' ? 'Premium' : 'Standard'} fit-out | ${total === null ? 'Estimated cost unavailable' : `${formatINR(total)} estimated cost`}`;
 
   return (
-    <section id="farmhouse-estimator" className="py-24 md:py-32 bg-linear-to-b from-white via-[#faf8f4] to-white">
+    <section id="farmhouse-estimator" className="py-14 md:py-12 bg-linear-to-b from-white via-[#faf8f4] to-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="mb-14 text-center">
           <h2
