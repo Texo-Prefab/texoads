@@ -386,7 +386,7 @@ const processSteps = [
       <section className="relative min-h-screen w-full overflow-hidden">
 
       <Image
-        src="/products/offices/containeroffice.jpg"
+        src="/products/containeroffices-hero.png"
         alt="Container office"
         fill
         priority
