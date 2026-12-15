@@ -12,12 +12,12 @@ const inter = Inter({ subsets: ["latin"] });
 const SITE_OFFICES = [
   {
     id: 3,
-    title: "Container Office",
+    title: "Sales Office",
     description:
       "Practical, durable spaces with efficient layouts for everyday site operations.",
-    image: "/products/offices/container-img.jpg",
+    image: "/products/salesoffice.png",
     collection: "Basic",
-    price: 1500,
+    price: 2500,
   },
   {
     id: 1,

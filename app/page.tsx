@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Playfair_Display, Inter } from 'next/font/google';
+import MobileActionBar from '@/components/MobileActionBar';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],

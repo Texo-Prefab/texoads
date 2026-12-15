@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { Playfair_Display, Inter } from 'next/font/google';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Move, Palette, Plug, Zap } from 'lucide-react';
+import { Move, Palette, Plug, Zap, MessageCircle } from 'lucide-react';
 import {  PhoneCall, PenTool, Factory, Truck } from "lucide-react";
 import { Home, Star, ChevronLeft, ChevronRight, Target, Eye, Plus, HardHat, Trophy, Minus, Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin, X, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -16,6 +16,7 @@ import FarmhouseEstimator from '@/components/FarmhouseEstimator';
 import Process from '@/components/Process';
 import HeroVideoBackground from '@/components/HeroVideoBackground';
 import ContainerProducts from '@/components/ContainerProducts';
+import MobileActionBar from '@/components/MobileActionBar';
 import ContainerPortfolio from '@/components/ContainerPortfolio';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
@@ -295,7 +296,7 @@ const processSteps = [
       <button
         type="button"
         onClick={openQuoteModal}
-        className="fixed inset-x-0 bottom-0 z-40 flex w-full items-center justify-center rounded-none bg-[#886c46] px-5 py-3.5 text-md font-semibold text-white shadow-xl transition hover:bg-[#d7a661] focus:outline-none focus:ring-2 focus:ring-[#886c46] focus:ring-offset-2 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-3/4 sm:w-auto sm:-translate-y-1/2  sm:rounded-l-none sm:[writing-mode:vertical-rl] sm:px-2 sm:rounded-2xl sm:py-2"
+        className="fixed inset-x-0 bottom-0 z-40 hidden w-full items-center justify-center rounded-none bg-[#886c46] px-5 py-3.5 text-md font-semibold text-white shadow-xl transition hover:bg-[#d7a661] focus:outline-none focus:ring-2 focus:ring-[#886c46] focus:ring-offset-2 md:flex md:inset-x-auto md:bottom-auto md:left-0 md:top-3/4 md:w-auto md:-translate-y-1/2 md:rounded-l-none md:[writing-mode:vertical-rl] md:px-2 md:rounded-2xl md:py-2"
       >
         Get a Quote
       </button>
@@ -1643,7 +1644,13 @@ const processSteps = [
         </motion.div>
       </footer>
 
-      {/* <motion.a
+      <MobileActionBar
+        onQuoteClick={openQuoteModal}
+        callHref="tel:+919989292514"
+        onCallClick={handlePhoneClick}
+      />
+
+      <motion.a
         href="https://wa.me/919000800665"
         target="_blank"
         rel="noopener noreferrer"
@@ -1652,22 +1659,10 @@ const processSteps = [
         transition={{ duration: 0.3 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
-        className="fixed bottom-8 left-8 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg transition duration-300"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition duration-300 hover:bg-green-600 md:bottom-4"
       >
         <MessageCircle className="w-6 h-6" />
-      </motion.a> */}
-
-      <motion.a
-        href="tel:+919989292514"
-        onClick={handlePhoneClick}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.3 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        className="fixed bottom-16 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg transition duration-300 hover:bg-blue-600 sm:bottom-4 sm:right-4"
-      >
-        <Phone className="w-6 h-6" />
       </motion.a>
 
     </main>
