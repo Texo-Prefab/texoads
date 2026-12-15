@@ -19,12 +19,12 @@ const PORTFOLIO = [
     days: "45 days",
   },
   {
-    image: "/products/offices/EXT Toopran - 2,400 Sq.Ft.jpg",
-    name: "Toopran",
+    image: "/products/offices/port-2.png",
+    name: "Kokapet",
     state: "Telangana",
     type: "Prefab Office",
-    area: "2,400 sq.ft",
-    days: "59 days",
+    area: "960 sq.ft",
+    days: "19 days",
   },
   {
     image: "/products/offices/EXT. 1 Siddipet- 1440 Sqft.jpg",

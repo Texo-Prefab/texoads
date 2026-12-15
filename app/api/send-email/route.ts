@@ -2,10 +2,18 @@ import nodemailer from 'nodemailer';
 import { google } from 'googleapis';
 import { NextRequest, NextResponse } from 'next/server';
 
+const leadSheetBySource = new Map([
+  ['Farmhouses', 'Farmhouses'],
+  ['Prefab Offices', 'Google Site offices'],
+  ['ContainerHomes', 'ContainerHomes'],
+  ['Container Offices', 'Google container offices'],
+]);
 const leadSheetNames = new Set([
-  'Farmhouses',
-  'Prefab Offices',
-  'ContainerHomes',
+  ...leadSheetBySource.values(),
+  'Free Calls',
+]);
+const allowedLeadSources = new Set([
+  ...leadSheetBySource.keys(),
   'Free Calls',
 ]);
 const budgetRanges = new Set([
@@ -14,6 +22,10 @@ const budgetRanges = new Set([
   '₹15 - 20 Lakhs',
   '₹20L - 1Cr+',
 ]);
+
+function getSheetRange(sheetName: string, cells: string): string {
+  return `'${sheetName.replace(/'/g, "''")}'!${cells}`;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,25 +38,45 @@ export async function POST(request: NextRequest) {
     const plotLocation =
       typeof body.plotLocation === 'string' ? body.plotLocation.trim() : '';
     const source = typeof body.source === 'string' ? body.source : '';
+    const pageSource =
+      typeof body.pageSource === 'string' ? body.pageSource : '';
     const configuration =
       typeof body.configuration === 'string' ? body.configuration.trim() : '';
     const isFreeCall = source === 'Free Calls';
 
     if (
       isFreeCall
-        ? (!name || !/^\d{10}$/.test(phone) || !leadSheetNames.has(source))
+        ? (
+            !name ||
+            !/^\d{10}$/.test(phone) ||
+            !allowedLeadSources.has(source) ||
+            (pageSource !== '' && !leadSheetBySource.has(pageSource))
+          )
         : (
-      !name ||
-      !/^\d{10}$/.test(phone) ||
-      !plotLocation ||
-      !budgetRanges.has(budgetRange) ||
-      !leadSheetNames.has(source)
+            !name ||
+            !/^\d{10}$/.test(phone) ||
+            !plotLocation ||
+            !budgetRanges.has(budgetRange) ||
+            !allowedLeadSources.has(source) ||
+            !leadSheetBySource.has(source)
         )
     ) {
       return NextResponse.json(
         isFreeCall
           ? { error: 'Name and a valid 10-digit mobile number are required' }
           : { error: 'Name, 10-digit phone, plot location, budget and valid source are required' },
+        { status: 400 }
+      );
+    }
+
+    const destinationSheetName = isFreeCall
+      ? pageSource
+        ? leadSheetBySource.get(pageSource)
+        : 'Free Calls'
+      : leadSheetBySource.get(source);
+    if (!destinationSheetName) {
+      return NextResponse.json(
+        { error: 'Invalid lead destination' },
         { status: 400 }
       );
     }
@@ -141,10 +173,10 @@ export async function POST(request: NextRequest) {
           });
         }
 
-        if (isFreeCall) {
+        if (isFreeCall && destinationSheetName === 'Free Calls') {
           await sheets.spreadsheets.values.update({
             spreadsheetId: googleSheetId,
-            range: 'Free Calls!A1:E1',
+            range: getSheetRange(destinationSheetName, 'A1:E1'),
             valueInputOption: 'USER_ENTERED',
             requestBody: {
               values: [['Submitted At', 'Name', 'Mobile Number', 'Request', 'Selected Configuration']],
@@ -152,7 +184,7 @@ export async function POST(request: NextRequest) {
           });
           await sheets.spreadsheets.values.append({
             spreadsheetId: googleSheetId,
-            range: 'Free Calls!A:E',
+            range: getSheetRange(destinationSheetName, 'A:E'),
             valueInputOption: 'USER_ENTERED',
             requestBody: {
               values: [
@@ -167,53 +199,55 @@ export async function POST(request: NextRequest) {
             },
           });
         } else {
+          const existing = await sheets.spreadsheets.values.get({
+            spreadsheetId: googleSheetId,
+            range: getSheetRange(destinationSheetName, 'A:A'),
+          });
+          const nextRow = Math.max(
+            2,
+            (existing.data.values?.length ?? 0) + 1
+          );
+          const submittedAt = new Date().toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+          });
 
-        // await sheets.spreadsheets.values.append({
-        //   spreadsheetId: googleSheetId,
-        //   range: `${source}!A:G`,
-        //   valueInputOption: 'USER_ENTERED',
-        //   requestBody: {
-        //     values: [
-        //       [
-        //         source,
-        //         new Date().toLocaleString(),
-        //         name,
-        //         email || 'Not specified',
-        //         phone,
-        //         plotLocation,
-        //         budgetRange || 'Not specified',
-        //       ],
-        //     ],
-        //   },
-        // });
-      const existing = await sheets.spreadsheets.values.get({
-  spreadsheetId: googleSheetId,
-  range: `${source}!A:A`,
-});
+          if (nextRow === 2) {
+            await sheets.spreadsheets.values.update({
+              spreadsheetId: googleSheetId,
+              range: getSheetRange(destinationSheetName, 'A1:H1'),
+              valueInputOption: 'USER_ENTERED',
+              requestBody: {
+                values: [[
+                  'Source',
+                  'Submitted At',
+                  'Name',
+                  'Email',
+                  'Phone',
+                  'Location',
+                  'Budget',
+                  'Selected Configuration',
+                ]],
+              },
+            });
+          }
 
-const nextRow = Math.max(
-  2,
-  (existing.data.values?.length ?? 0) + 1
-);
-
-await sheets.spreadsheets.values.update({
-  spreadsheetId: googleSheetId,
-  range: `${source}!A${nextRow}:H${nextRow}`,
-  valueInputOption: 'USER_ENTERED',
-  requestBody: {
-    values: [[
-      source,                                    // A: Source
-      new Date().toLocaleString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-      }),                                     
-      name,                                      // D: Name
-      email || 'Not specified',                  // E: Email
-      phone,                                     // F: Phone
-      plotLocation,                              // G: Location
-      budgetRange || 'Not specified',            // H: Budget
-    ]],
-  },
-});  
+          await sheets.spreadsheets.values.update({
+            spreadsheetId: googleSheetId,
+            range: getSheetRange(destinationSheetName, `A${nextRow}:H${nextRow}`),
+            valueInputOption: 'USER_ENTERED',
+            requestBody: {
+              values: [[
+                isFreeCall ? pageSource : source,
+                submittedAt,
+                name,
+                email || 'Not specified',
+                phone,
+                plotLocation || 'Not specified',
+                budgetRange || 'Not specified',
+                configuration || 'Not specified',
+              ]],
+            },
+          });
       }
       } catch (sheetErr) {
         console.error('Failed to append to Google Sheets:', sheetErr);
