@@ -1076,6 +1076,7 @@ const processSteps = [
       "/clients/int-17.webp",
       "/clients/int-20.jpg",
       "/clients/int-12.webp",
+      "/clients/int-23.png",
 
       "/clients/int-1.webp",
       "/clients/int-2.png",

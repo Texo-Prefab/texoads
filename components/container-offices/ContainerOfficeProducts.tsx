@@ -18,7 +18,7 @@ const PRODUCTS = [
   {
     name: "Container Site Office",
     description: "A durable work base with a layout and fit-out planned around your site team.",
-    image: "/products/offices/containeroffice.jpg",
+    image: "/products/container-office/product-2.png",
     detail: "Project-ready layout",
   },
   {

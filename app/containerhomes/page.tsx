@@ -1077,6 +1077,8 @@ const processSteps = [
       "/clients/int-17.webp",
       "/clients/int-20.jpg",
       "/clients/int-12.webp",
+      "/clients/int-23.png",
+      
 
       "/clients/int-1.webp",
       "/clients/int-2.png",
@@ -1091,6 +1093,7 @@ const processSteps = [
       "/clients/int-17.webp",
       "/clients/int-20.jpg",
       "/clients/int-12.webp",
+      "/clients/int-23.png",
 
     ].map((logo, i) => (
       <div key={i} className="relative w-40 h-16 shrink-0">

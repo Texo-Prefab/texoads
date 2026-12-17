@@ -15,6 +15,7 @@ import { OfficeQuoteForm, FreeCallForm, type QuoteFormData } from '@/components/
 import Process from '@/components/Process';
 import OfficeEstimator from '@/components/OfficeEstimator';
 import MobileActionBar from '@/components/MobileActionBar';
+import HeroVideoBackground from '@/components/HeroVideoBackground';
 
 function CountUpNumber({ end, duration = 2000, trigger = true }: { end: number; duration?: number; trigger?: boolean }) {
   const [count, setCount] = useState(0);
@@ -392,6 +393,8 @@ const processSteps = [
         priority
         className="object-cover"
       />
+
+      <HeroVideoBackground videoId="TWDk4lzgmXo" contentAspect={2.4} />
 
       <div className="absolute inset-0 bg-black/65" />
 
@@ -991,6 +994,7 @@ const processSteps = [
       "/clients/int-7.png",
       "/clients/int-20.jpg",
       "/clients/int-21.webp",
+      "/clients/int-23.png",
 
       "/clients/int-1.webp",
       "/clients/int-5.jpg",
@@ -1007,6 +1011,7 @@ const processSteps = [
       "/clients/int-7.webp",
       "/clients/int-20.jpg",
       "/clients/int-21.webp",
+      "/clients/int-23.png",
 
     ].map((logo, i) => (
       <div key={i} className="relative w-44 h-22 shrink-0">
