@@ -1660,7 +1660,7 @@ const processSteps = [
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Chat with us on WhatsApp"
-        className="fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition duration-300 hover:bg-green-600 md:bottom-4"
+        className="fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition duration-300 hover:bg-green-600 md:bottom-4 md:left-4 md:right-auto"
       >
         <MessageCircle className="w-6 h-6" />
       </motion.a>
