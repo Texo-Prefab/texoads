@@ -614,6 +614,9 @@ const processSteps = [
                 >
                   {heroFormLoading ? 'Sending...' : 'Request Callback'}
                 </button>
+                <a href="/privacy-policy" className="block text-center text-sm text-[#d7a661] underline underline-offset-4 transition hover:text-white">
+                  privacy-policy
+                </a>
 
               </form>
             
@@ -1379,6 +1382,9 @@ const processSteps = [
                 >
                   {heroFormLoading ? 'Sending...' : 'Request Callback'}
                 </button>
+                <a href="/privacy-policy" className="block text-center text-sm text-[#d7a661] underline underline-offset-4 transition hover:text-white">
+                  privacy-policy
+                </a>
 
               </form>
             
