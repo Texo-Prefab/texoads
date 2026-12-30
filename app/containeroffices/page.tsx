@@ -74,6 +74,17 @@ const handlePhoneClick = () => {
   });
 };
 
+const handleWhatsAppClick = () => {
+  void fetch('/api/track-whatsapp-click', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ source: 'Container Offices' }),
+    keepalive: true,
+  }).catch((error) => {
+    console.error('WhatsApp click tracking request failed:', error);
+  });
+};
+
 const handleFormSubmit = async (
   e: React.FormEvent<HTMLFormElement>,
   formData: QuoteFormData,
@@ -1578,6 +1589,7 @@ const processSteps = [
 
       <motion.a
         href="https://wa.me/919000800665"
+        onClick={handleWhatsAppClick}
         target="_blank"
         rel="noopener noreferrer"
         initial={{ scale: 0 }}

@@ -4,7 +4,12 @@ import { NextResponse } from 'next/server';
 export const runtime = 'nodejs';
 
 const clickSheetName = 'Clicks';
-const pageSources = new Set(['Farmhouses', 'Prefab Offices']);
+const pageSources = new Set([
+  'Farmhouses',
+  'Containerhomes',
+  'Prefab Offices',
+  'Container Offices',
+]);
 
 function getIndianTimestamp(): string {
   return `${new Date().toLocaleString('en-IN', {
